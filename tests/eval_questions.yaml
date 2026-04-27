@@ -1,0 +1,44 @@
+# Evaluation questions for regression testing
+#
+# Format:
+#   - question: "Your question here"
+#     expected_page_ids: ["123456", "789012"]  # Pages that should be in results
+#     expected_heading_contains: "Deployment"   # Optional: heading text to verify
+#     expected_answer_contains: "production"     # Optional: answer text to verify
+#
+# Run with: python tests/run_eval.py
+
+# Example questions - REPLACE WITH YOUR ACTUAL QUESTIONS
+# based on the pages you've ingested
+
+- question: "What is eFax?"
+  expected_page_ids: ["619380780"]  # Add your actual page IDs here
+  expected_heading_contains: "Consensus eFax"
+  expected_answer_contains: "inbound faxes"
+
+- question: "How does command health work?"
+  expected_page_ids: ["1209532417"]
+  expected_heading_contains: "Medical Dictation Annotations"
+  expected_answer_contains: "HL7"
+
+- question: "How does DrFirst sync athlete data?"
+  expected_page_ids: ["1148518436"]
+  expected_heading_contains: "schedules jobs"
+  expected_answer_contains: "HandleEvent"
+
+# Out-of-scope question to test grounding
+- question: "What's the weather forecast for tomorrow?"
+  expected_page_ids: []
+  expected_heading_contains: ""
+  expected_answer_contains: "don't have information"  # Should refuse gracefully
+
+- question: "How does C3Logix bulk export work?"
+  expected_page_ids: ["1206452338"]
+  expected_heading_contains: "Emr::C3Logix::ExportWorker"
+  expected_answer_contains: "three CSV files"
+
+# Add more questions based on your actual documentation:
+# - question: "Your specific question"
+#   expected_page_ids: ["page_id_1", "page_id_2"]
+#   expected_heading_contains: "Expected Heading"
+#   expected_answer_contains: "key phrase"

@@ -1,0 +1,35 @@
+[project]
+name = "confluence-rag"
+version = "0.1.0"
+description = "RAG tool over Atlassian Confluence pages with LangGraph and Chainlit"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.20",
+    "langchain-anthropic>=0.1.0",
+    "langchain-chroma>=0.1.0",
+    "langchain-text-splitters>=0.0.1",
+    "langgraph>=0.0.20",
+    "chromadb>=0.4.22",
+    "chainlit>=1.0.0",
+    "atlassian-python-api>=3.41.0",
+    "sentence-transformers>=2.3.0",
+    "FlagEmbedding>=1.2.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "markdownify>=0.11.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "anthropic>=0.18.0",
+    "pandas>=2.1.0",
+    "pyyaml>=6.0",
+    "anyio>=4.13.0",
+    "mlflow>=3.11.1",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src"]
