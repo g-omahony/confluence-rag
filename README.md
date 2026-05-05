@@ -14,13 +14,29 @@ An internal RAG (Retrieval Augmented Generation) tool that indexes Atlassian Con
 
 ## Prerequisites
 
-- Python 3.11 or higher
+- [uv](https://docs.astral.sh/uv/) - Fast Python package manager
+- Python 3.11 or higher (uv will install this automatically if needed)
 - Atlassian Confluence account with API access
 - Anthropic API key
 
 ## Setup
 
-### 1. Get Confluence credentials
+### 1. Install uv
+
+If you don't have uv installed:
+
+```bash
+# macOS/Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# Or with pip
+pip install uv
+```
+
+### 2. Get Confluence credentials
 
 1. **API Token**: Go to <https://id.atlassian.com/manage-profile/security/api-tokens> and create a new token
 2. **Find your space key**:
@@ -32,7 +48,7 @@ An internal RAG (Retrieval Augmented Generation) tool that indexes Atlassian Con
    - The URL will look like: `https://kitmanlabs.atlassian.net/wiki/spaces/SPACE/pages/123456/Page+Title`
    - The number `123456` is the page ID
 
-### 2. Configure environment
+### 3. Configure environment
 
 ```bash
 # Copy the example env file
@@ -47,23 +63,37 @@ cp .env.example .env
 # - CONFLUENCE_PAGE_IDS: Comma-separated page IDs (optional - leave empty to index entire space)
 ```
 
-### 3. Install dependencies
+### 4. Install dependencies
 
 ```bash
-# Create a virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+# uv automatically creates a virtual environment and installs dependencies
+uv sync
 
-# Install dependencies
-pip install -e .
+# This reads pyproject.toml and uv.lock to install exact versions
+# The virtual environment is created in .venv/ automatically
+```
+
+If you need to add new dependencies later:
+
+```bash
+# Add a new package
+uv add package-name
+
+# Add a development dependency
+uv add --dev package-name
+
+# Remove a package
+uv remove package-name
 ```
 
 ## Usage
 
+All commands should be run with `uv run` to ensure they use the correct virtual environment and dependencies.
+
 ### Ingest documentation
 
 ```bash
-python ingest.py
+uv run python ingest.py
 ```
 
 This will:
@@ -77,24 +107,70 @@ This will:
 ### Run the chat interface
 
 ```bash
-chainlit run app.py
+uv run chainlit run app.py
 ```
 
 Then open <http://localhost:8000> in your browser.
 
 ### Reset the index
 
-To clear and rebuild the index, simply run `python ingest.py` again. You'll be prompted to confirm before the collection is reset.
+To clear and rebuild the index, simply run `uv run python ingest.py` again. You'll be prompted to confirm before the collection is reset.
 
 ### Run evaluations
 
 Test the system with your evaluation questions:
 
 ```bash
-python tests/run_eval.py
+uv run python tests/run_eval.py
 ```
 
 See `tests/README.md` for details on creating evaluation questions.
+
+### Running Python scripts directly
+
+Instead of activating the virtual environment manually, use `uv run` to execute any Python script:
+
+```bash
+# Run any test file
+uv run python test_chunking.py
+
+# Or use uv's shorthand for the default Python
+uv run test_loader.py
+```
+
+## Troubleshooting
+
+### uv command not found
+
+After installation, you may need to restart your terminal or add uv to your PATH:
+
+```bash
+# Check if uv is installed
+uv --version
+
+# If not found, ensure ~/.cargo/bin is in your PATH
+export PATH="$HOME/.cargo/bin:$PATH"
+```
+
+### Dependency conflicts
+
+If you encounter dependency resolution issues:
+
+```bash
+# Clear the cache and reinstall
+uv cache clean
+uv sync --reinstall
+```
+
+### Using a different Python version
+
+uv can automatically install and use specific Python versions:
+
+```bash
+# Install and use Python 3.12
+uv python install 3.12
+uv sync --python 3.12
+```
 
 ## Known Limitations
 
