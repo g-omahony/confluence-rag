@@ -41,11 +41,11 @@ pip install uv
 1. **API Token**: Go to <https://id.atlassian.com/manage-profile/security/api-tokens> and create a new token
 2. **Find your space key**:
    - Navigate to your Confluence space
-   - The URL will look like: `https://kitmanlabs.atlassian.net/wiki/spaces/SPACEKEY/pages/`
+   - The URL will look like: `https://<PROJECT>.atlassian.net/wiki/spaces/<SPACEKEY>/pages/`
    - The `SPACEKEY` portion is your space key (e.g., "ENG", "DOCS", "TECH")
 3. **Find page IDs** (optional, if you want to index specific pages only):
    - Navigate to a Confluence page
-   - The URL will look like: `https://kitmanlabs.atlassian.net/wiki/spaces/SPACE/pages/123456/Page+Title`
+   - The URL will look like: `https://<PROJECT>.atlassian.net/wiki/spaces/<SPACE>/pages/123456/Page+Title`
    - The number `123456` is the page ID
 
 ### 3. Configure environment
